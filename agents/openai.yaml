@@ -1,0 +1,4 @@
+interface:
+  display_name: "kai-literature"
+  short_description: "核实中英文文献与正式版本，获取合法全文并整理 Zotero 和阅读证据"
+  default_prompt: "用 $kai-literature 检索这个研究问题的相关文献，核对正式版本和 DOI，并整理带出处的阅读结果。"
