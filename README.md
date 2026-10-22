@@ -2,45 +2,91 @@
 
 面向量化金融、统计与机器学习等领域的中英文文献检索与阅读。
 
+Literature search and reading in Chinese and English for quantitative finance, statistics, machine learning, and related fields.
+
 kai-literature 是供 Codex、Claude Code 等 AI 大模型使用的文献检索与阅读 skill。它围绕研究问题查找文献，核对正式来源和实际阅读版本，读取方法、结果与必要附录，再整理能用于引用、比较和研究设计的证据。需要管理文献时，可以配合 Zotero 保存题录、已授权全文和阅读笔记。中英文共用一套规范，可直接查看[使用方法](#使用方法)、[中英文使用例](#中英文使用例)和[参考文献](#参考文献)。
+
+kai-literature is a literature search and reading skill for Codex, Claude Code, and other AI models. It finds papers around a research question, verifies official sources and the versions actually read, examines methods, results, and necessary appendices, and organizes evidence for citation, comparison, and research design. For library management, it can work with Zotero to save bibliographic records, authorized full text, and reading notes. Chinese and English share one set of guidance. See [Usage](#使用方法), [Chinese and English examples](#中英文使用例), and [References](#参考文献).
+
+[中文版 skill](SKILL.md) · [English skill](SKILL.en.md)
 
 ## 本skill的训练机制
 
+How this skill was trained
+
 项目用真实文献任务检验检索和阅读方法。先核对题名、作者、正式发表入口与版本关系，再回到正文查看拟引用的结论。随后比较模型的选文、阅读判断和替换文字，检查是否混用了版本、漏掉反例，或把原文发现写成更强的命题。发现的问题落实为规范中的具体修改，再换一个研究问题试用。
+
+The project tests search and reading methods on real literature tasks. It first verifies titles, authors, official publication pages, and relationships between versions, then returns to the paper itself to examine the finding to be cited. It then compares the model's selections, reading judgments, and replacement wording, checking for mixed versions, omitted counterexamples, or claims stronger than the original findings. Problems lead to specific changes in the guidance, which is then tried on another research question.
 
 ![本skill的训练流程](assets/workflow.png)
 
 来源核实、正文阅读、比较纠错、规范修订和换题反馈构成这套流程。真实任务包括预测研究的时间切分、新闻文本的增量价值、表格学习的方法比较、金融因子的复现争议和预印本更新。合成阅读卡用于检查引文改写和统计判断，书目夹具用于检查 DOI、作者与重复候选。具体过程见[开发记录](docs/DEVELOPMENT.md)，经编辑的教学演示见[使用示例](docs/EXAMPLES.md)。
 
+The process combines source verification, full-text reading, comparison and correction, guidance revision, and feedback from new questions. Real tasks cover time splits in prediction studies, the incremental value of news text, comparisons of tabular-learning methods, disputes over financial-factor replication, and preprint updates. Synthetic reading cards test citation revisions and statistical judgments, while bibliography fixtures test DOIs, authors, and potential duplicates. See the [Development record](docs/DEVELOPMENT.md) for the process and [Examples](docs/EXAMPLES.md) for edited teaching demonstrations.
+
 ## 具体解决哪些问题
+
+Problems this skill addresses
 
 ① 搜到了论文，却不知道该先读哪篇。按研究问题说明每篇的用途，把直接相关的基础论文、近期进展和相反结果放在合适的位置。预测设计、机制解释和交易评价各选承担实际作用的文献，给出阅读顺序。
 
+① Papers are found, but it is unclear what to read first. Explain each paper's role in answering the research question, placing directly relevant foundations, recent advances, and contrary findings in a useful order. Select papers that serve a concrete purpose in prediction design, mechanism explanation, or trading evaluation, and provide a reading sequence.
+
 ② 题名和 DOI 看起来正确，实际指向了别的文献。将作者、题名、年份和载体一起核对，区分正式出版信息与检索索引。DOI 未被某个数据库收录时，继续查期刊或官方会议入口；没有 DOI 的文献保留可核实的正式链接。
+
+② A plausible title and DOI point to a different paper. Check authors, title, year, and publication venue together, distinguishing official publication information from search indexes. If a database has no record of a DOI, continue to the journal or official conference page. For papers without a DOI, retain a verifiable official link.
 
 ③ 预印本、会议版和后续论文混成一条。核对出版记录、版本历史与论文中的前序研究说明。同一工作的不同版本建立关联，后续研究独立保留；引用的样本量、结果和页码跟随实际读到的版本。
 
+③ A preprint, conference version, and follow-up paper are merged into one record. Check publication records, version histories, and the paper's account of preceding work. Link versions of the same work while keeping follow-up studies separate. Cite sample sizes, results, and page numbers from the version actually read.
+
 ④ 拿到了全文，回答仍只是在复述摘要。根据问题定位方法、结果和附录，给重要判断留下章节、页码或图表编号。预测论文需要比较评价设计时，进一步查看训练、验证、测试以及预测时的信息可得性。
+
+④ Full text is available, but the answer still repeats only the abstract. Locate the methods, results, and appendices relevant to the question, and record sections, pages, or figure and table numbers for important judgments. When comparing evaluation designs in prediction studies, inspect training, validation, testing, and the information available at forecast time.
 
 ⑤ 几篇论文的指标相同，就被直接排出优劣。比较样本、任务、指标定义、基准和调参条件，区分平均领先、部分任务领先与逐项领先。方法运行得快，也要看计时包含训练、下游适配还是推理。
 
+⑤ Papers are ranked simply because they report the same metric. Compare samples, tasks, metric definitions, baselines, and tuning conditions. Distinguish leading on average, on some tasks, and on every task. A runtime advantage also depends on whether timing includes training, downstream adaptation, or inference.
+
 ⑥ 文献真实存在，引用的命题却没有依据。分别检查文献身份和引文内容，保留原文支持的发现、条件与相反结果。需要替换正文时直接写出可用段落，核验理由另列，避免把查证过程塞进论文。
+
+⑥ The paper exists, but it does not support the cited claim. Check the reference's identity and the content of the citation separately, preserving findings, conditions, and contrary results supported by the source. When manuscript text needs replacing, provide a usable paragraph directly and explain the verification separately rather than placing that process inside the paper.
 
 ⑦ 读懂了别人的方法，仍不知道怎样用于自己的题目。把原论文的设计与新任务需要作出的选择分开，说明可借鉴的时间切分、比较对象和评价方式。股票市场、数据频率或信息发布时间改变时，重新安排相应环节。
 
+⑦ Another paper's method is understood, but its use in a new study remains unclear. Separate the original design from the choices required for the new task, explaining transferable time splits, comparators, and evaluation methods. Adjust the relevant steps when the stock market, data frequency, or information-release timing changes.
+
 ⑧ 文献库重复导入，附件和笔记又找不到。先核对已有条目与目标集合，再按需要新增或关联。保存后读回题录、附件和笔记，书目工具提供重复候选与 RIS 导出，供逐条确认。
+
+⑧ Repeated imports create duplicates, while attachments and notes become hard to find. Check existing items and the target collection before adding or linking anything. Read back bibliographic records, attachments, and notes after saving. The bibliography tools supply potential duplicates and RIS exports for item-by-item confirmation.
 
 ## 使用方法
 
+Usage
+
 ① 下载项目，把所在目录交给 Codex、Claude Code 等 AI 大模型，要求先完整读取 [SKILL.md](SKILL.md)。`references/` 提供选文、跨论文比较、全文访问和 Zotero 操作说明，模型可按当前任务读取。
+
+① Download the project, give its directory to Codex, Claude Code, or another AI model, and ask it to read [SKILL.md](SKILL.md) in full first. The `references/` directory provides guidance on paper selection, cross-paper comparisons, full-text access, and Zotero operations for the model to consult as needed.
+
+英文指令版见 [SKILL.en.md](SKILL.en.md)，与中文版共用现有脚本及参考资料。
+
+The English instructions are in [SKILL.en.md](SKILL.en.md) and share the existing scripts and reference materials with the Chinese version.
 
 ② 提供研究问题或待核对材料，说明目标语言、时间范围和希望得到的结果。已有论文、DOI、参考文献表或阅读笔记可以直接附上。只需要几条题录时，明确要求给出正式入口即可。
 
+② Provide the research question or materials to check, specifying the target language, time range, and desired result. Attach any existing papers, DOIs, bibliography, or reading notes. If only a few bibliographic records are needed, simply ask for their official publication pages.
+
 ③ 需要全文或入库时，说明可使用的机构账号与 Zotero 目标集合，并授权相关访问和写入。环境中需要有可用的浏览器、PDF 阅读工具或 Zotero 连接；多页结构化采集可使用已安装的 Scrapling。已有登录会话可以复用，Touch ID、验证码或二次认证需要本人完成对应一步，账号授权不等于机构订阅了所有论文。
+
+③ For full-text access or library imports, identify the institutional account and target Zotero collection and authorize the relevant access and writes. The environment needs an available browser, PDF-reading tool, or Zotero connection; an installed Scrapling skill can support structured collection across multiple pages. Existing login sessions can be reused. Touch ID, CAPTCHA, or second-factor checks require the user to complete that step, and account authorization does not mean the institution subscribes to every paper.
 
 ④ 可以直接这样提出任务。先完整读取 kai-literature/SKILL.md。为中文新闻能否增加股票收益预测信息选择四篇相关研究，说明阅读顺序，核对正式发表入口，并从已取得的正文中比较新闻时间窗、量价控制与样本外评价。
 
+④ A request can be made directly as follows. First read kai-literature/SKILL.md in full. Select four studies relevant to whether Chinese-language news adds information for predicting stock returns. Explain the reading order, verify official publication pages, and compare news windows, price-and-volume controls, and out-of-sample evaluation using the full texts already obtained.
+
 随包有两个 Python 工具。[catalog.py](scripts/catalog.py) 在本地规范 DOI、提示重复并导出 UTF-8 RIS；[verify_doi.py](scripts/verify_doi.py) 向 Crossref 查询已知 DOI，报告题名、年份和载体等字段的差异。准备自己的书目 JSON 后，可以运行下列命令，字段格式见[书目工具说明](references/CATALOG.md)。
+
+The package includes two Python tools. [catalog.py](scripts/catalog.py) normalizes DOIs locally, flags potential duplicates, and exports UTF-8 RIS. [verify_doi.py](scripts/verify_doi.py) queries Crossref for known DOIs and reports differences in fields such as title, year, and publication venue. After preparing your bibliography JSON, run the commands below; field definitions are in the [Bibliography tool guide](references/CATALOG.md).
 
 ```bash
 python3 scripts/catalog.py audit records.json
@@ -50,15 +96,27 @@ python3 scripts/verify_doi.py records.json --limit 10
 
 工具使用 Python 3.9 及以上和标准库。在项目目录运行 `python3 -m unittest discover -s tests -v` 可检查34项自动化测试。RIS 导出使用新的输出文件名；中文或其他非 Crossref 登记的 DOI 可按[核对说明](references/DOI.md)继续查正式来源。
 
+The tools use Python 3.9 or later and the standard library. Run `python3 -m unittest discover -s tests -v` from the project directory to execute 34 automated tests. Use a new output filename for RIS exports. For Chinese-language DOIs or other DOIs registered outside Crossref, continue to official sources as described in the [Verification guide](references/DOI.md).
+
 ## 中英文使用例
+
+Chinese and English examples
 
 以下为根据已有阅读与试用记录编辑的教学示例，分别展示中文选文与英文引文核对。
 
+These teaching examples, edited from existing reading and trial records, demonstrate paper selection in Chinese and citation checking in English.
+
 ### 中文选文与阅读顺序
+
+Paper selection and reading order in Chinese
 
 任务是判断中文新闻是否为 A 股收益预测提供额外信息。阅读顺序可以从[张晓燕、葛慧敏的新闻语调研究](https://ccj.pku.edu.cn/article/info?id=505400392126533)开始，理解媒体来源分组和量价控制；再读 [Tetlock 等的新闻与企业基本面研究](https://doi.org/10.1111/j.1540-6261.2008.01362.x)，查看新闻可用时间与交易评价；将 [Zhou 等的中文文本模型](https://doi.org/10.1287/mnsc.2022.01468)作为情绪词典之外的候选；用 [Gu、Kelly 与 Xiu 的研究](https://doi.org/10.1093/rfs/hhaa009)安排训练、验证和最终测试。
 
+The task is to determine whether Chinese-language news adds information for predicting A-share returns. Start with [Zhang Xiaoyan and Ge Huimin's study of news tone](https://ccj.pku.edu.cn/article/info?id=505400392126533) to understand grouping by media source and price-and-volume controls. Then read [Tetlock et al. on news and firm fundamentals](https://doi.org/10.1111/j.1540-6261.2008.01362.x) for news availability and trading evaluation. Consider [Zhou et al.'s Chinese text model](https://doi.org/10.1287/mnsc.2022.01468) as an alternative to sentiment dictionaries, and use [Gu, Kelly, and Xiu](https://doi.org/10.1093/rfs/hhaa009) to organize training, validation, and final testing.
+
 已读正文表明，控制量价变量后的预测关系与加入文本后的样本外增益需要分别评价。下一项比较可按下图安排。Zhou 等在该次阅读中取得的是正式摘要，复现其模型前需补读评价设计。示例和书目见[使用示例](docs/EXAMPLES.md#中文选文服务于研究问题)。
+
+The full texts read show that predictive relationships after controlling for price and volume need to be assessed separately from out-of-sample gains after adding text. The next comparison can follow the figure below. Only the official abstract of Zhou et al. was obtained in that reading task, so the evaluation design needs to be read before replicating the model. See the [Example](docs/EXAMPLES.md#中文选文服务于研究问题) for the illustration and bibliography.
 
 ![从中文新闻文献阅读形成的比较方案](assets/example-cn.png)
 
@@ -70,19 +128,33 @@ The request is to revise a claim that text signals work only for small stocks be
 
 示例采用合成阅读卡，并同时处理等效性与检索范围的判断。材料和改写依据见[英文引文纠错示例](docs/EXAMPLES.md#english-citation-checking)。
 
+The example uses synthetic reading cards and also addresses judgments about equivalence and search scope. See the [English citation-correction example](docs/EXAMPLES.md#english-citation-checking) for the materials and reasoning behind the revision.
+
 ## 参考文献
+
+References
 
 本项目与 [kai-writing](https://github.com/ykkai-w/kai-writing)、[kaiplot](https://github.com/ykkai-w/kai-plot) 共用200篇中英文参考选目，中文、英文各100篇。书目见下，选用与版本说明见[书目来源说明](docs/BIBLIOGRAPHY_NOTES.md)。
 
+This project shares a collection of 200 reference papers with [kai-writing](https://github.com/ykkai-w/kai-writing) and [kaiplot](https://github.com/ykkai-w/kai-plot), comprising 100 Chinese-language and 100 English-language papers. The bibliography appears below; selection and version details are in the [Bibliography notes](docs/BIBLIOGRAPHY_NOTES.md).
+
 ### 刊物与载体分布
+
+Publication venues and formats
 
 ![200篇参考论文的刊物分布](assets/corpus-distribution.png)
 
 期刊论文195篇、期刊在线提前发表版本1篇、会议论文2篇、预印本2篇。
 
+195 journal articles, one advance-online journal article, two conference papers, and two preprints.
+
 #### 中文（100篇）
 
+Chinese-language papers (100)
+
 ##### 统计研究（24篇）
+
+Statistical Research (24 papers)
 
 [1] 张雨露, 平卫英, 罗良清. 数据要素供给使用核算框架研究[J]. 统计研究, 2026, 43(1): 15-28. DOI: [10.19343/j.cnki.11-1302/c.2026.01.001](https://doi.org/10.19343/j.cnki.11-1302/c.2026.01.001). [原文](https://tjyj.cbpt.cnki.net/portal/journal/portal/client/paper/af00cc9ab31ad2abade2cec91462e0db).
 
@@ -133,6 +205,8 @@ The request is to revise a claim that text signals work only for small stocks be
 [24] 陈磊, 陈松蹊, 何婧. 我国人口发展趋势及政策启示[J]. 统计研究, 2026, 43(8): 31-45. DOI: [10.19343/j.cnki.11-1302/c.2026.08.003](https://doi.org/10.19343/j.cnki.11-1302/c.2026.08.003). [原文](https://tjyj.cbpt.cnki.net/portal/journal/portal/client/paper/623c87805a23170700d3dc60d172d5cb).
 
 ##### 系统工程理论与实践（26篇）
+
+Systems Engineering — Theory & Practice (26 papers)
 
 [25] 马键, 胡毅, 汪寿阳. 有效协变量平衡倾向得分的奇异性问题与改进方法[J]. 系统工程理论与实践, 2026, 46(3): 1304-1323. DOI: [10.12011/SETP2024-1608](https://doi.org/10.12011/SETP2024-1608). [原文](https://sysengi.cjoe.ac.cn/CN/10.12011/SETP2024-1608).
 
@@ -187,6 +261,8 @@ The request is to revise a claim that text signals work only for small stocks be
 [50] 傅小倞, 陈榆彬, 李桦佚, 钱夏睿, 秦睿, 董书宇, 李珊. 基于IMI-LP模型的森林火灾蔓延趋势预测研究[J]. 系统工程理论与实践, 2026, 46(6): 2672-2691. DOI: [10.12011/SETP2024-2050](https://doi.org/10.12011/SETP2024-2050). [原文](https://sysengi.cjoe.ac.cn/CN/10.12011/SETP2024-2050).
 
 ##### 中国管理科学（30篇）
+
+Chinese Journal of Management Science (30 papers)
 
 [51] 郑强, 梁德翠, 付园园, 徐泽水. 基于三支冲突感知分析的群决策共识模型[J]. 中国管理科学, 2026, 34(1): 85-93. DOI: [10.16381/j.cnki.issn1003-207x.2023.0901](https://doi.org/10.16381/j.cnki.issn1003-207x.2023.0901). [原文](https://www.zgglkx.com/CN/10.16381/j.cnki.issn1003-207x.2023.0901).
 
@@ -250,6 +326,8 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### 金融研究（10篇）
 
+Journal of Financial Research (10 papers)
+
 [81] 刘珺, 康立, 丁雨婷. 资产价格与通胀感知偏差——基于数字金融发展的再思考[J]. 金融研究, 2026, (6): 1-19. [原文](http://www.jryj.org.cn/CN/abstract/abstract1618.shtml).
 
 [82] 孟源祎, 聂卓, 马光荣, 赵耀红. 开“前门”是否有助堵“后门”？——地方政府专项债务发行对隐性债务举借的影响[J]. 金融研究, 2026, (6): 20-37. [原文](http://www.jryj.org.cn/CN/abstract/abstract1619.shtml).
@@ -272,6 +350,8 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### 软件学报（5篇）
 
+Journal of Software (5 papers)
+
 [91] 汪莹, 字千成, 彭鑫, 娄一翎. 基于大语言模型的故障复现测试用例生成方法[J]. 软件学报, 2026,37(4):1690-1714. DOI: [10.13328/j.cnki.jos.007474](https://doi.org/10.13328/j.cnki.jos.007474). [原文](https://www.jos.org.cn/jos/ch/reader/view_abstract.aspx?file_no=7474&flag=1).
 
 [92] 李昱洁, 吴晗, 孟丹, 李天瑞, 杨新. 面向开放世界持续学习的任务敏感提示驱动混合专家模型[J]. 软件学报, 2026,37(4):1531-1547. DOI: [10.13328/j.cnki.jos.007525](https://doi.org/10.13328/j.cnki.jos.007525). [原文](https://www.jos.org.cn/jos/ch/reader/view_abstract.aspx?file_no=7525&flag=1).
@@ -283,6 +363,8 @@ The request is to revise a claim that text signals work only for small stocks be
 [95] 曲慕子, 亢良伊, 刘杰, 王帅, 叶丹, 黄涛. CodeLLMTuner: 基于样本重用的代码大模型选择与解码参数调优框架[J]. 软件学报, 2026,37(5):2131-2150. DOI: [10.13328/j.cnki.jos.007508](https://doi.org/10.13328/j.cnki.jos.007508). [原文](https://www.jos.org.cn/jos/ch/reader/view_abstract.aspx?file_no=7508&flag=1).
 
 ##### 管理世界（5篇）
+
+Journal of Management World (5 papers)
 
 [96] 李晶晶, 陈帅, 秦萍, 耿可心, 王雅璨. 信用管理对消费者行为的双重影响——基于哈啰单车驾照分的实证分析[J]. 管理世界, 2025, 41(4): 136-154. DOI: [10.19744/j.cnki.11-1235/f.2025.0051](https://doi.org/10.19744/j.cnki.11-1235/f.2025.0051). [原文](https://doi.org/10.19744/j.cnki.11-1235/f.2025.0051).
 
@@ -296,7 +378,11 @@ The request is to revise a claim that text signals work only for small stocks be
 
 #### 英文（100篇）
 
+English-language papers (100)
+
 ##### Journal of Machine Learning Research（34篇）
+
+Journal of Machine Learning Research (34 papers)
 
 [101] Ansgar Steland. Online Detection of Changes in Moment--Based Projections: When to Retrain Deep Learners or Update Portfolios?[J]. Journal of Machine Learning Research, 2026, 27(2):1-50. [原文](https://www.jmlr.org/papers/v27/23-0274.html).
 
@@ -368,6 +454,8 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### Journal of the American Statistical Association（16篇）
 
+Journal of the American Statistical Association (16 papers)
+
 [135] Xinwei Shen, Peter Bühlmann, Armeen Taeb. Causality-Oriented Robustness: Exploiting General Noise Interventions[J]. Journal of the American Statistical Association, 2026, 121(553):704-715. DOI: [10.1080/01621459.2025.2544365](https://doi.org/10.1080/01621459.2025.2544365). [原文](https://doi.org/10.1080/01621459.2025.2544365).
 
 [136] Peter Braunsteins, Sophie Hautphenne, Carmen Minuesa. Consistent Least Squares Estimation in Population-Size-Dependent Branching Processes[J]. Journal of the American Statistical Association, 2026, 121(554):1695-1707. DOI: [10.1080/01621459.2025.2571247](https://doi.org/10.1080/01621459.2025.2571247). [原文](https://doi.org/10.1080/01621459.2025.2571247).
@@ -401,6 +489,8 @@ The request is to revise a claim that text signals work only for small stocks be
 [150] David T. Frazier, David J. Nott. Posterior Risk of Modular and Semi-Modular Bayesian Inference[J]. Journal of the American Statistical Association, 2026, 121(554):1588-1600. DOI: [10.1080/01621459.2025.2580690](https://doi.org/10.1080/01621459.2025.2580690). [原文](https://doi.org/10.1080/01621459.2025.2580690).
 
 ##### Journal of Econometrics（22篇）
+
+Journal of Econometrics (22 papers)
 
 [151] David W. Hughes. A jackknife bias correction for nonlinear network data models with fixed effects[J]. Journal of Econometrics, 2026, 253:106130. DOI: [10.1016/j.jeconom.2025.106130](https://doi.org/10.1016/j.jeconom.2025.106130). [原文](https://doi.org/10.1016/j.jeconom.2025.106130).
 
@@ -448,6 +538,8 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### The Journal of Finance（5篇）
 
+The Journal of Finance (5 papers)
+
 [173] ROBERT F. DITTMAR, ALEX HSU, GUILLAUME ROUSSELLET, PETER SIMASEK. Default Risk and the Pricing of U.S. Sovereign Bonds[J]. The Journal of Finance, 2026, 81(2):829-869. DOI: [10.1111/jofi.70014](https://doi.org/10.1111/jofi.70014). [原文](https://doi.org/10.1111/jofi.70014).
 
 [174] ALAN KWAN, YUKUN LIU, BEN MATTHIES. Institutional Investor Attention[J]. The Journal of Finance, 2026, 81(2):791-827. DOI: [10.1111/jofi.70009](https://doi.org/10.1111/jofi.70009). [原文](https://doi.org/10.1111/jofi.70009).
@@ -460,6 +552,8 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### Journal of Financial Economics（4篇）
 
+Journal of Financial Economics (4 papers)
+
 [178] Christian Heyerdahl-Larsen, Philipp Illeditsch. Demand disagreement[J]. Journal of Financial Economics, 2026, 175:104191. DOI: [10.1016/j.jfineco.2025.104191](https://doi.org/10.1016/j.jfineco.2025.104191). [原文](https://doi.org/10.1016/j.jfineco.2025.104191).
 
 [179] Quentin Vandeweyer, Minghao Yang, Constantine Yannelis. Discount factors and monetary policy: Evidence from dual-listed stocks[J]. Journal of Financial Economics, 2026, 175:104190. DOI: [10.1016/j.jfineco.2025.104190](https://doi.org/10.1016/j.jfineco.2025.104190). [原文](https://doi.org/10.1016/j.jfineco.2025.104190).
@@ -470,6 +564,8 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### The Review of Financial Studies（3篇）
 
+The Review of Financial Studies (3 papers)
+
 [182] Juan Antolín-Díaz, Ivan Petrella, Juan Rubio-Ramírez. Dividend Momentum and Stock Return Predictability: A Bayesian Approach[J]. The Review of Financial Studies, 2026, 39(5):1506-1554. DOI: [10.1093/rfs/hhaf110](https://doi.org/10.1093/rfs/hhaf110). [原文](https://doi.org/10.1093/rfs/hhaf110).
 
 [183] Christian Kubitza. Investor-Driven Corporate Finance: Evidence from Insurance Markets[J]. The Review of Financial Studies, 2026, hhag003. DOI: [10.1093/rfs/hhag003](https://doi.org/10.1093/rfs/hhag003). [原文](https://doi.org/10.1093/rfs/hhag003).
@@ -477,6 +573,8 @@ The request is to revise a claim that text signals work only for small stocks be
 [184] Agostino Capponi, Ruizhe Jia, Shihao Yu. Price Discovery on Decentralized Exchanges[J]. The Review of Financial Studies, 2026, hhag002. DOI: [10.1093/rfs/hhag002](https://doi.org/10.1093/rfs/hhag002). [原文](https://doi.org/10.1093/rfs/hhag002).
 
 ##### Quantitative Finance（4篇）
+
+Quantitative Finance (4 papers)
 
 [185] Adele Ravagnani, Fabrizio Lillo, Paola Deriu, Piero Mazzarisi, Francesca Medda, Antonio Russo. Dimensionality reduction techniques to support insider trading detection[J]. Quantitative Finance, 2026, 26(4):563-591. DOI: [10.1080/14697688.2026.2636556](https://doi.org/10.1080/14697688.2026.2636556). [原文](https://doi.org/10.1080/14697688.2026.2636556).
 
@@ -488,13 +586,19 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### Journal of the Royal Statistical Society Series B（1篇）
 
+Journal of the Royal Statistical Society Series B (1 paper)
+
 [189] Ya Zhou, Raymond K. W. Wong, Kejun He. Broadcasted nonparametric tensor regression[J]. Journal of the Royal Statistical Society Series B, 2024, 86(5):1197-1220. DOI: [10.1093/jrsssb/qkae027](https://doi.org/10.1093/jrsssb/qkae027). [原文](https://doi.org/10.1093/jrsssb/qkae027).
 
 ##### Nature（1篇）
 
+Nature (1 paper)
+
 [190] Timothy J. Poterucha, Linyuan Jing, Ramon Pimentel Ricart, Michael Adjei-Mosi, Joshua Finer, Dustin Hartzel, Christopher Kelsey, Aaron Long, Daniel Rocha, Jeffrey A. Ruhl, David vanMaanen, Marc A. Probst, Brock Daniels, Shalmali D. Joshi, Olivier Tastet, Denis Corbin, Robert Avram, Joshua P. Barrios, Geoffrey H. Tison, I-Min Chiu, David Ouyang, Alexander Volodarskiy, Michelle Castillo, Francisco A. Roedan Oliver, Paloma P. Malta, Siqin Ye, Gregg F. Rosner, Jose M. Dizon, Shah R. Ali, Qi Liu, Corey K. Bradley, Prashant Vaishnava, Carol A. Waksmonski, Ersilia M. DeFilippis, Vratika Agarwal, Mark Lebehn, Polydoros N. Kampaktsis, Sofia Shames, Ashley N. Beecy, Deepa Kumaraiah, Shunichi Homma, Allan Schwartz, Rebecca T. Hahn, Martin Leon, Andrew J. Einstein, Mathew S. Maurer, Heidi S. Hartman, John Weston Hughes, Christopher M. Haggerty, Pierre Elias. Detecting structural heart disease from electrocardiograms using AI[J]. Nature, 2025, 644(8075): 221-230. DOI: [10.1038/s41586-025-09227-0](https://doi.org/10.1038/s41586-025-09227-0). [原文](https://doi.org/10.1038/s41586-025-09227-0).
 
 ##### arXiv preprint（2篇）
+
+arXiv preprints (2 papers)
 
 [191] Zhengyang Geng, Mingyang Deng, Xingjian Bai, J. Zico Kolter, Kaiming He. Mean Flows for One-step Generative Modeling[EB/OL]. arXiv, 2025, arXiv:2505.13447v1. DOI: [10.48550/arXiv.2505.13447](https://doi.org/10.48550/arXiv.2505.13447). [版本原文](https://arxiv.org/abs/2505.13447v1).
 
@@ -502,17 +606,25 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### SIAM Journal on Optimization（1篇）
 
+SIAM Journal on Optimization (1 paper)
+
 [193] Xudong Li, Defeng Sun, Kim-Chuan Toh. A Highly Efficient Semismooth Newton Augmented Lagrangian Method for Solving Lasso Problems[J]. SIAM Journal on Optimization, 2018, 28(1):433-458. DOI: [10.1137/16M1097572](https://doi.org/10.1137/16M1097572). [原文](https://doi.org/10.1137/16M1097572).
 
 ##### International Conference on Machine Learning（1篇）
+
+International Conference on Machine Learning (1 paper)
 
 [194] Xinlai Kang, Dunyao Xue, Zhengbo Wang, Chengshuo Du, Xinghao Chen, Hang Zhou, Hanting Chen, Cheng Meng. Breaking the Echo Chamber: A Dynamic Ensemble Pruning Perspective on MoE[C]. International Conference on Machine Learning, 2026. [原文](https://openreview.net/pdf?id=7FsbfQgti4).
 
 ##### IEEE Symposium on Security and Privacy（1篇）
 
+IEEE Symposium on Security and Privacy (1 paper)
+
 [195] Nicholas Carlini, Steve Chien, Milad Nasr, Shuang Song, Andreas Terzis, Florian Tramèr. Membership Inference Attacks From First Principles[C]. IEEE Symposium on Security and Privacy, 2022: 1897-1914. DOI: [10.1109/SP46214.2022.9833649](https://doi.org/10.1109/SP46214.2022.9833649). [原文](https://ieeexplore.ieee.org/document/9833649/).
 
 ##### Biometrika（3篇）
+
+Biometrika (3 papers)
 
 [196] C. H. Miles, I. Shpitser, P. Kanki, S. Meloni, E. J. Tchetgen Tchetgen. On semiparametric estimation of a path-specific effect in the presence of mediator-outcome confounding[J]. Biometrika, 2020, 107(1):159-172. DOI: [10.1093/biomet/asz063](https://doi.org/10.1093/biomet/asz063). [原文](https://doi.org/10.1093/biomet/asz063).
 
@@ -522,16 +634,28 @@ The request is to revise a claim that text signals work only for small stocks be
 
 ##### The Annals of Statistics（1篇）
 
+The Annals of Statistics (1 paper)
+
 [199] Johannes Schmidt-Hieber. Nonparametric regression using deep neural networks with ReLU activation function[J]. The Annals of Statistics, 2020, 48(4):1875-1897. DOI: [10.1214/19-AOS1875](https://doi.org/10.1214/19-AOS1875). [原文](https://doi.org/10.1214/19-AOS1875).
 
 ##### Management Science（1篇）
+
+Management Science (1 paper)
 
 [200] Xue Wang, Mike Mingcheng Wei, Tao Yao. Online Learning and Decision Making Under Generalized Linear Model with High-Dimensional Data[J]. Management Science, 2024, Articles in Advance:1-19. DOI: [10.1287/mnsc.2022.01557](https://doi.org/10.1287/mnsc.2022.01557). [原文](https://doi.org/10.1287/mnsc.2022.01557).
 
 ## 相关资料
 
+Related resources
+
 书目另提供 [CSV文件](data/papers.csv)。研究论证与结果分析可配合 kai-research，学术表达见 [kai-writing](https://github.com/ykkai-w/kai-writing)，论文绘图见 [kaiplot](https://github.com/ykkai-w/kai-plot)。项目采用 [MIT 许可证](LICENSE)。
+
+The bibliography is also available as a [CSV file](data/papers.csv). Use kai-research for research argumentation and results analysis, [kai-writing](https://github.com/ykkai-w/kai-writing) for academic prose, and [kaiplot](https://github.com/ykkai-w/kai-plot) for paper figures. The project uses the [MIT License](LICENSE).
 
 ## 作者
 
+Author
+
 [Kai](https://github.com/ykkai-w)，CAU，金融学与数据科学在读。联系邮箱 [ykai.w@outlook.com](mailto:ykai.w@outlook.com)，其他项目见 [GitHub](https://github.com/ykkai-w) 和 [DMR-ML](https://dmrml.cn)。
+
+[Kai](https://github.com/ykkai-w), studying Finance and Data Science at CAU. Contact [ykai.w@outlook.com](mailto:ykai.w@outlook.com); other projects are on [GitHub](https://github.com/ykkai-w) and [DMR-ML](https://dmrml.cn).
