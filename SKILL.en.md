@@ -1,6 +1,6 @@
 ---
 name: k-literatureskill
-description: Find, verify, and read Chinese- and English-language literature in quantitative finance, statistics, machine learning, and related fields, connecting lawful full-text access with Zotero management. Prioritize formally published versions and record evidence from the paper itself. Use for literature searches, authorized paper downloads, citation checking, library organization, topic reviews, and cross-paper method comparisons.
+description: Find, verify, and read Chinese- and English-language literature. Retrieve authorized full texts and organize references and notes in Zotero. Prioritize formally published versions and record evidence from the paper itself. Use for literature searches, authorized paper downloads, citation checking, library organization, topic reviews, and cross-paper method comparisons.
 ---
 
 # k_literatureskill

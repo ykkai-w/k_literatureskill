@@ -1,12 +1,12 @@
 # k_literatureskill
 
-面向量化金融、统计与机器学习等领域的中英文文献检索与阅读。
+k_literatureskill 是一个中英文文献检索与阅读 skill。它可以按研究问题查找论文，核对引文，比较不同论文的方法和结果，也可以把题录、已获授权的全文和阅读笔记保存到 Zotero。
 
-Literature search and reading in Chinese and English for quantitative finance, statistics, machine learning, and related fields.
+k_literatureskill is a skill for finding and reading papers in Chinese and English. It searches by research question, checks citations, and compares methods and results across papers. It can also save references, authorized full texts, and reading notes to Zotero.
 
-k_literatureskill 是供 Codex、Claude Code 等 AI 大模型使用的文献检索与阅读 skill。它围绕研究问题查找文献，核对正式来源和实际阅读版本，读取方法、结果与必要附录，再整理能用于引用、比较和研究设计的证据。需要管理文献时，可以配合 Zotero 保存题录、已授权全文和阅读笔记。中英文共用一套规范，可直接查看[使用方法](#使用方法)、[中英文使用例](#中英文使用例)和[参考文献](#参考文献)。
+[使用方法](#使用方法) · [中英文使用例](#中英文使用例) · [参考文献](#参考文献)
 
-k_literatureskill is a literature search and reading skill for Codex, Claude Code, and other AI models. It finds papers around a research question, verifies official sources and the versions actually read, examines methods, results, and necessary appendices, and organizes evidence for citation, comparison, and research design. For library management, it can work with Zotero to save bibliographic records, authorized full text, and reading notes. Chinese and English share one set of guidance. See [Usage](#使用方法), [Chinese and English examples](#中英文使用例), and [References](#参考文献).
+[Usage](#使用方法) · [Chinese and English examples](#中英文使用例) · [References](#参考文献)
 
 [中文版 skill](SKILL.md) · [English skill](SKILL.en.md)
 
@@ -652,10 +652,6 @@ Related resources
 
 The bibliography is also available as a [CSV file](data/papers.csv). Use k_researchskill for research argumentation and results analysis, [k_writingskill](https://github.com/ykkai-w/k_writingskill) for academic prose, and [k_plotskill](https://github.com/ykkai-w/k_plotskill) for paper figures. The project uses the [MIT License](LICENSE).
 
-## 作者
+## 作者 / Author
 
-Author
-
-[Kai](https://github.com/ykkai-w)，CAU，金融学与数据科学在读。联系邮箱 [ykai.w@outlook.com](mailto:ykai.w@outlook.com)，其他项目见 [GitHub](https://github.com/ykkai-w) 和 [DMR-ML](https://dmrml.cn)。
-
-[Kai](https://github.com/ykkai-w), studying Finance and Data Science at CAU. Contact [ykai.w@outlook.com](mailto:ykai.w@outlook.com); other projects are on [GitHub](https://github.com/ykkai-w) and [DMR-ML](https://dmrml.cn).
+Kai · [ykai.w@outlook.com](mailto:ykai.w@outlook.com) · [GitHub](https://github.com/ykkai-w) · [DMR-ML](https://dmrml.cn)
