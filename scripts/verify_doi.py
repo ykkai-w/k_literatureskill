@@ -36,7 +36,7 @@ def http_get(url, timeout):
     """Fixed public endpoint, no cookies, credentials, payload, or redirects."""
     if not url.startswith(API_BASE):
         raise ValueError("Only the Crossref works endpoint is supported.")
-    request = Request(url, headers={"Accept": "application/json", "User-Agent": "kai-literature/0.1"})
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "k_literatureskill/0.1"})
     try:
         with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
             body = response.read(MAX_RESPONSE_BYTES + 1)

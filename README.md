@@ -1,12 +1,12 @@
-# kai-literature
+# k_literatureskill
 
 面向量化金融、统计与机器学习等领域的中英文文献检索与阅读。
 
 Literature search and reading in Chinese and English for quantitative finance, statistics, machine learning, and related fields.
 
-kai-literature 是供 Codex、Claude Code 等 AI 大模型使用的文献检索与阅读 skill。它围绕研究问题查找文献，核对正式来源和实际阅读版本，读取方法、结果与必要附录，再整理能用于引用、比较和研究设计的证据。需要管理文献时，可以配合 Zotero 保存题录、已授权全文和阅读笔记。中英文共用一套规范，可直接查看[使用方法](#使用方法)、[中英文使用例](#中英文使用例)和[参考文献](#参考文献)。
+k_literatureskill 是供 Codex、Claude Code 等 AI 大模型使用的文献检索与阅读 skill。它围绕研究问题查找文献，核对正式来源和实际阅读版本，读取方法、结果与必要附录，再整理能用于引用、比较和研究设计的证据。需要管理文献时，可以配合 Zotero 保存题录、已授权全文和阅读笔记。中英文共用一套规范，可直接查看[使用方法](#使用方法)、[中英文使用例](#中英文使用例)和[参考文献](#参考文献)。
 
-kai-literature is a literature search and reading skill for Codex, Claude Code, and other AI models. It finds papers around a research question, verifies official sources and the versions actually read, examines methods, results, and necessary appendices, and organizes evidence for citation, comparison, and research design. For library management, it can work with Zotero to save bibliographic records, authorized full text, and reading notes. Chinese and English share one set of guidance. See [Usage](#使用方法), [Chinese and English examples](#中英文使用例), and [References](#参考文献).
+k_literatureskill is a literature search and reading skill for Codex, Claude Code, and other AI models. It finds papers around a research question, verifies official sources and the versions actually read, examines methods, results, and necessary appendices, and organizes evidence for citation, comparison, and research design. For library management, it can work with Zotero to save bibliographic records, authorized full text, and reading notes. Chinese and English share one set of guidance. See [Usage](#使用方法), [Chinese and English examples](#中英文使用例), and [References](#参考文献).
 
 [中文版 skill](SKILL.md) · [English skill](SKILL.en.md)
 
@@ -80,9 +80,9 @@ The English instructions are in [SKILL.en.md](SKILL.en.md) and share the existin
 
 ③ For full-text access or library imports, identify the institutional account and target Zotero collection and authorize the relevant access and writes. The environment needs an available browser, PDF-reading tool, or Zotero connection; an installed Scrapling skill can support structured collection across multiple pages. Existing login sessions can be reused. Touch ID, CAPTCHA, or second-factor checks require the user to complete that step, and account authorization does not mean the institution subscribes to every paper.
 
-④ 可以直接这样提出任务。先完整读取 kai-literature/SKILL.md。为中文新闻能否增加股票收益预测信息选择四篇相关研究，说明阅读顺序，核对正式发表入口，并从已取得的正文中比较新闻时间窗、量价控制与样本外评价。
+④ 可以直接这样提出任务。先完整读取 k_literatureskill/SKILL.md。为中文新闻能否增加股票收益预测信息选择四篇相关研究，说明阅读顺序，核对正式发表入口，并从已取得的正文中比较新闻时间窗、量价控制与样本外评价。
 
-④ A request can be made directly as follows. First read kai-literature/SKILL.md in full. Select four studies relevant to whether Chinese-language news adds information for predicting stock returns. Explain the reading order, verify official publication pages, and compare news windows, price-and-volume controls, and out-of-sample evaluation using the full texts already obtained.
+④ A request can be made directly as follows. First read k_literatureskill/SKILL.md in full. Select four studies relevant to whether Chinese-language news adds information for predicting stock returns. Explain the reading order, verify official publication pages, and compare news windows, price-and-volume controls, and out-of-sample evaluation using the full texts already obtained.
 
 随包有两个 Python 工具。[catalog.py](scripts/catalog.py) 在本地规范 DOI、提示重复并导出 UTF-8 RIS；[verify_doi.py](scripts/verify_doi.py) 向 Crossref 查询已知 DOI，报告题名、年份和载体等字段的差异。准备自己的书目 JSON 后，可以运行下列命令，字段格式见[书目工具说明](references/CATALOG.md)。
 
@@ -134,9 +134,9 @@ The example uses synthetic reading cards and also addresses judgments about equi
 
 References
 
-本项目与 [kai-writing](https://github.com/ykkai-w/kai-writing)、[kaiplot](https://github.com/ykkai-w/kai-plot) 共用200篇中英文参考选目，中文、英文各100篇。书目见下，选用与版本说明见[书目来源说明](docs/BIBLIOGRAPHY_NOTES.md)。
+本项目与 [k_writingskill](https://github.com/ykkai-w/k_writingskill)、[k_plotskill](https://github.com/ykkai-w/k_plotskill) 共用200篇中英文参考选目，中文、英文各100篇。书目见下，选用与版本说明见[书目来源说明](docs/BIBLIOGRAPHY_NOTES.md)。
 
-This project shares a collection of 200 reference papers with [kai-writing](https://github.com/ykkai-w/kai-writing) and [kaiplot](https://github.com/ykkai-w/kai-plot), comprising 100 Chinese-language and 100 English-language papers. The bibliography appears below; selection and version details are in the [Bibliography notes](docs/BIBLIOGRAPHY_NOTES.md).
+This project shares a collection of 200 reference papers with [k_writingskill](https://github.com/ykkai-w/k_writingskill) and [k_plotskill](https://github.com/ykkai-w/k_plotskill), comprising 100 Chinese-language and 100 English-language papers. The bibliography appears below; selection and version details are in the [Bibliography notes](docs/BIBLIOGRAPHY_NOTES.md).
 
 ### 刊物与载体分布
 
@@ -648,9 +648,9 @@ Management Science (1 paper)
 
 Related resources
 
-书目另提供 [CSV文件](data/papers.csv)。研究论证与结果分析可配合 kai-research，学术表达见 [kai-writing](https://github.com/ykkai-w/kai-writing)，论文绘图见 [kaiplot](https://github.com/ykkai-w/kai-plot)。项目采用 [MIT 许可证](LICENSE)。
+书目另提供 [CSV文件](data/papers.csv)。研究论证与结果分析可配合 k_researchskill，学术表达见 [k_writingskill](https://github.com/ykkai-w/k_writingskill)，论文绘图见 [k_plotskill](https://github.com/ykkai-w/k_plotskill)。项目采用 [MIT 许可证](LICENSE)。
 
-The bibliography is also available as a [CSV file](data/papers.csv). Use kai-research for research argumentation and results analysis, [kai-writing](https://github.com/ykkai-w/kai-writing) for academic prose, and [kaiplot](https://github.com/ykkai-w/kai-plot) for paper figures. The project uses the [MIT License](LICENSE).
+The bibliography is also available as a [CSV file](data/papers.csv). Use k_researchskill for research argumentation and results analysis, [k_writingskill](https://github.com/ykkai-w/k_writingskill) for academic prose, and [k_plotskill](https://github.com/ykkai-w/k_plotskill) for paper figures. The project uses the [MIT License](LICENSE).
 
 ## 作者
 

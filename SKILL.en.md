@@ -1,9 +1,9 @@
 ---
-name: kai-literature
+name: k-literatureskill
 description: Find, verify, and read Chinese- and English-language literature in quantitative finance, statistics, machine learning, and related fields, connecting lawful full-text access with Zotero management. Prioritize formally published versions and record evidence from the paper itself. Use for literature searches, authorized paper downloads, citation checking, library organization, topic reviews, and cross-paper method comparisons.
 ---
 
-# kai-literature
+# k_literatureskill
 
 Deliver literature that the user can actually consult, cite, and use for further research, organized around their question. Reuse relevant papers and full texts that the user has supplied or that are already known in the current task before adding targeted searches. Keep search snippets, successful downloads, and completed full-text reading distinct. For ordinary tasks, give useful results directly; do not display all internal records by default.
 
